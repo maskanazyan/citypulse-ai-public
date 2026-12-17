@@ -72,22 +72,22 @@ git clone https://github.com/maskanazyan/citypulse-ai-private.git
 Или в PowerShell из корня проекта:
 
 ```powershell
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
 APK появится по пути:
 
 ```text
-app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-Для установки на подключённый телефон:
+Для установки подписанного APK, опубликованного в GitHub Releases:
 
 ```powershell
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r CityPulse_AI_2.6.0.apk
 ```
 
-Публичная версия использует отдельный пакет `app.citypulse.ai.v25`, поэтому устанавливается рядом со старой сборкой. Для настоящего обновления старого приложения нужен его оригинальный ключ подписи.
+Версия `2.6.0` использует отдельный пакет `app.citypulse.ai.v26`, поэтому устанавливается рядом со старой сборкой `2.5.x` и не заменяет её.
 
 ### 4. Запустить backend
 
@@ -106,10 +106,10 @@ npm start
 
 ### 5. Скачать готовый APK без сборки
 
-Готовая сборка находится в GitHub Releases:
+Готовая сборка `2.6.0` находится в GitHub Releases:
 
-`https://github.com/maskanazyan/citypulse-ai-public/releases/tag/v2.5.2`
+`https://github.com/maskanazyan/citypulse-ai-public/releases/tag/v2.6.0`
 
 Прямая ссылка:
 
-`https://github.com/maskanazyan/citypulse-ai-public/releases/download/v2.5.2/CityPulse_AI_2.5.2.apk`
+`https://github.com/maskanazyan/citypulse-ai-public/releases/download/v2.6.0/CityPulse_AI_2.6.0.apk`
