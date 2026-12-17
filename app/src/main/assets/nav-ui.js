@@ -245,11 +245,15 @@
       return;
     }
     window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang='ru-RU';
+     const utterance=new SpeechSynthesisUtterance(text);
+     utterance.lang='ru-RU';
      utterance.rate=.88;
      utterance.pitch=1.04;
      utterance.volume=1;
+     const voices=window.speechSynthesis.getVoices();
+     const russian=voices.filter(voice=>/^ru(?:-|$)/i.test(voice.lang));
+     utterance.voice=russian.sort((left,right)=>Number(right.localService)-Number(left.localService)||
+       Number(right.lang.toLowerCase()==='ru-ru')-Number(left.lang.toLowerCase()==='ru-ru'))[0]??null;
      utterance.onend=()=>window.dispatchEvent(new CustomEvent('citypulse-tts',{detail:{id,done:true}}));
     utterance.onerror=()=>window.dispatchEvent(new CustomEvent('citypulse-tts',{detail:{id,error:'Озвучивание недоступно.'}}));
     window.speechSynthesis.speak(utterance);
@@ -379,6 +383,25 @@
     state.map.fitBounds(L.latLngBounds(last.slice(0,12).map(row=>mapPoint(row.lat,row.lon))).pad(.15),{maxZoom:15,animate:false});
     $('#map').scrollIntoView({block:'nearest'});
   }
+  function generalAnswer(phrase) {
+    if(/(?:который час|сколько времени)/.test(phrase)) {
+      return 'Сейчас '+new Intl.DateTimeFormat('ru',{timeStyle:'short'}).format(new Date())+'.';
+    }
+    if(/(?:кто ты|что ты умеешь|твои возможности)/.test(phrase)) {
+      return 'Я голосовой помощник CityPulse. Могу обсудить общие темы, помочь сформулировать обращение, найти информацию на карте и объяснить статус городской заявки. Для текущих фактов использую только подтверждённые источники.';
+    }
+    if(/(?:помоги сформулировать|написать обращение|составить жалобу)/.test(phrase)) {
+      return 'Опиши проблему, точное место, дату и последствия для жителей. Я помогу составить понятный текст, а решение о достоверности примет модератор.';
+    }
+    if(/(?:погода|температур)/.test(phrase)) {
+      return 'Я не получаю метеоданные в реальном времени. Назови город, и я подскажу, где проверить актуальный прогноз, но не буду придумывать значение.';
+    }
+    if(/(?:переведи|перевод)/.test(phrase)) {
+      return 'Напиши текст и укажи язык перевода. В этой версии я могу помочь подготовить текст, но для точного официального перевода его нужно проверить человеком.';
+    }
+    if(/(?:спасибо|благодарю)/.test(phrase)) return 'Пожалуйста. Я готов помочь с картой, обращением или любым общим вопросом.';
+    return 'Я могу обсудить этот вопрос в общем виде. Для точного ответа нужны тема и контекст. Если вопрос связан с городом, обращениями или дорогами, я дополнительно проверю данные карты. Для текущих фактов без подтверждённого источника я не буду придумывать ответ.';
+  }
   async function inspect(point,radius,category,turn) {
     let sourceFailed=false;
     if(navigator.onLine) {
@@ -451,11 +474,11 @@
     const placeRequested=/(?:^| )(?:в|во|городе) [а-я]/.test(phrase);
     const sameTopic=category||/проблем|дорож|дорог|городск.{0,8}инфраструктур|обращен|сводк/.test(phrase);
     const locationOnly=/^(?:а )?(?:здесь|рядом|поблизости|(?:в|во) [а-я]+(?: [а-я]+){0,2})$/.test(phrase);
-    const unrelated=/погод|температур|рецепт|анекдот|переведи|стих|кафе|ресторан|кулинари|сколько будет|расскажи сказк|холодильник|в спальне/.test(phrase);
-    if(unrelated||!sameTopic&&!(locationOnly&&(context||here))) {
-      reply('Я помогаю с дорогами и городской инфраструктурой. Могу показать проблемы рядом или в другом городе.');
-      return;
-    }
+     const unrelated=/погод|температур|рецепт|анекдот|переведи|стих|кафе|ресторан|кулинари|сколько будет|расскажи сказк|холодильник|в спальне/.test(phrase);
+     if(unrelated||!sameTopic&&!(locationOnly&&(context||here))) {
+       reply(generalAnswer(phrase));
+       return;
+     }
     if(placeRequested&&!explicitCity&&!here&&!/в этом (?:городе|районе)|в этом месте/.test(phrase)) {
       reply('Не нашёл этот город. Назови его отдельно или выбери через поиск городов.');
       return;

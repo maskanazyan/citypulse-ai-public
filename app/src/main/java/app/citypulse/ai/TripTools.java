@@ -48,13 +48,13 @@ public final class TripTools implements LocationListener {
     private final Runnable timeout = new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda8
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.m6lambda$new$0$appcitypulseaiTripTools();
+            TripTools.this.m6lambda$new$0$appcitypulseaiTripTools();
         }
     };
     private final Runnable recognitionTimeout = new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda9
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.m7lambda$new$1$appcitypulseaiTripTools();
+            TripTools.this.m7lambda$new$1$appcitypulseaiTripTools();
         }
     };
 
@@ -105,7 +105,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m5lambda$locate$2$appcitypulseaiTripTools();
+                TripTools.this.m5lambda$locate$2$appcitypulseaiTripTools();
             }
         });
     }
@@ -214,7 +214,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m4lambda$listen$3$appcitypulseaiTripTools();
+                TripTools.this.m4lambda$listen$3$appcitypulseaiTripTools();
             }
         });
     }
@@ -380,7 +380,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m11lambda$stopListening$4$appcitypulseaiTripTools();
+                TripTools.this.m11lambda$stopListening$4$appcitypulseaiTripTools();
             }
         });
     }
@@ -403,7 +403,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m3lambda$cancelListening$5$appcitypulseaiTripTools();
+                TripTools.this.m3lambda$cancelListening$5$appcitypulseaiTripTools();
             }
         });
     }
@@ -440,7 +440,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m10lambda$speak$8$appcitypulseaiTripTools(str, str2);
+                TripTools.this.m10lambda$speak$8$appcitypulseaiTripTools(str, str2);
             }
         });
     }
@@ -463,7 +463,7 @@ public final class TripTools implements LocationListener {
             this.speaker = new TextToSpeech(this.activity, new TextToSpeech.OnInitListener() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda0
                 @Override // android.speech.tts.TextToSpeech.OnInitListener
                 public final void onInit(int i) {
-                    this.f$0.m9lambda$speak$7$appcitypulseaiTripTools(i);
+                    TripTools.this.m9lambda$speak$7$appcitypulseaiTripTools(i);
                 }
             });
         }
@@ -474,7 +474,7 @@ public final class TripTools implements LocationListener {
         this.timer.post(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m8lambda$speak$6$appcitypulseaiTripTools(i);
+                    TripTools.this.m8lambda$speak$6$appcitypulseaiTripTools(i);
             }
         });
     }
@@ -488,8 +488,8 @@ public final class TripTools implements LocationListener {
         if (this.voiceReady) {
              // Более спокойная скорость и немного повышенный тон звучат
              // естественнее на большинстве русских системных голосов.
-             this.speaker.setSpeechRate(0.88f);
-             this.speaker.setPitch(1.04f);
+             this.speaker.setSpeechRate(0.86f);
+             this.speaker.setPitch(1.03f);
             this.speaker.setAudioAttributes(new AudioAttributes.Builder().setUsage(16).setContentType(1).build());
             preferInstalledVoice();
             this.speaker.setOnUtteranceProgressListener(new AnonymousClass2());
@@ -511,7 +511,7 @@ public final class TripTools implements LocationListener {
             TripTools.this.timer.post(new Runnable() { // from class: app.citypulse.ai.TripTools$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m15lambda$onStart$0$appcitypulseaiTripTools$2(str);
+                    AnonymousClass2.this.m15lambda$onStart$0$appcitypulseaiTripTools$2(str);
                 }
             });
         }
@@ -533,7 +533,7 @@ public final class TripTools implements LocationListener {
             TripTools.this.timer.post(new Runnable() { // from class: app.citypulse.ai.TripTools$2$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m13lambda$onDone$1$appcitypulseaiTripTools$2(str);
+                    AnonymousClass2.this.m13lambda$onDone$1$appcitypulseaiTripTools$2(str);
                 }
             });
         }
@@ -548,7 +548,7 @@ public final class TripTools implements LocationListener {
             TripTools.this.timer.post(new Runnable() { // from class: app.citypulse.ai.TripTools$2$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m14lambda$onError$2$appcitypulseaiTripTools$2(str);
+                    AnonymousClass2.this.m14lambda$onError$2$appcitypulseaiTripTools$2(str);
                 }
             });
         }
@@ -604,7 +604,7 @@ public final class TripTools implements LocationListener {
         this.activity.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.TripTools$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m12lambda$stopSpeech$9$appcitypulseaiTripTools();
+                TripTools.this.m12lambda$stopSpeech$9$appcitypulseaiTripTools();
             }
         });
     }
