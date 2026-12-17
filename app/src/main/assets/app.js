@@ -411,10 +411,11 @@ function moderationForm(row) {
     esc(visionStatus[ai.visionState]??'Ожидает обработки');
   const reviewLabel=ai.review.level==='priority'?'Приоритетная проверка':ai.review.level==='review'?'Есть вопросы':'Обычная проверка';
   const reviewPanel='<div class="inset"><h3>Проверка достоверности</h3><div class="row">'+flag(reviewLabel,
-    ai.review.level==='priority'?'working':'')+'</div>'+
+    ai.review.level==='priority'?'working':'')+'</div>'+ 
     (ai.review.signals.length?'<ul>'+ai.review.signals.map(item=>'<li>'+esc(item.text)+'</li>').join('')+'</ul>':
     '<p>Заметных сигналов риска не найдено.</p>')+
-    '<p class="muted">Сигналы помогают расставить приоритеты. Наличие проблемы проверяет модератор.</p></div>';
+     '<p class="muted">'+esc(ai.review.evidence??'Автоматические сигналы не являются доказательством.')+'. Наличие проблемы проверяет модератор.</p>'+
+     '<p class="muted">'+esc(ai.evidence?.warning??'Решение принимает модератор.')+'</p></div>';
   const matches=ai.matches.map(item=>'<li><strong>'+idLabel(item.id)+' · '+esc(item.title)+'</strong><br>'+
     esc(item.reason)+' · '+item.metres+' м · текст '+pct(item.similarity)+'</li>').join('');
   const publicMatches=ai.matches.filter(item=>state.config.serviceFlow.includes(item.status));
@@ -517,7 +518,7 @@ function renderLab(data) {
       (row.expected?'Да':'Нет')+'</td><td>'+esc(row.rule??'—')+'</td></tr>').join('')+'</tbody></table></div></article>'+
     '<article class="card inner stack"><h2>Классификация фото</h2><p class="muted">'+
      (state.config.vision?'Анализ фотографий доступен через утвержденный серверный сервис.':'Анализ фотографий отключен до подключения защищенного серверного сервиса.')+
-    ' Для оценки точности нужен размеченный корпус реальных фото.</p></article></div>';
+     ' Для оценки точности нужен размеченный корпус реальных фото.</p></article></div>';
 }
 
 async function roleAction(action,id,data) {

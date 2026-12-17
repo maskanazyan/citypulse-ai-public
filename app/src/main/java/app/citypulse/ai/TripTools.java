@@ -486,8 +486,10 @@ public final class TripTools implements LocationListener {
         }
         this.voiceReady = (i == 0 ? this.speaker.setLanguage(RUSSIAN) : -1) >= 0;
         if (this.voiceReady) {
-            this.speaker.setSpeechRate(0.94f);
-            this.speaker.setPitch(1.02f);
+             // Более спокойная скорость и немного повышенный тон звучат
+             // естественнее на большинстве русских системных голосов.
+             this.speaker.setSpeechRate(0.88f);
+             this.speaker.setPitch(1.04f);
             this.speaker.setAudioAttributes(new AudioAttributes.Builder().setUsage(16).setContentType(1).build());
             preferInstalledVoice();
             this.speaker.setOnUtteranceProgressListener(new AnonymousClass2());

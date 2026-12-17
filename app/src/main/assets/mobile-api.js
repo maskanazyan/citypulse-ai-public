@@ -115,7 +115,9 @@
     if(row.vision?.[0]?.score>=0.45&&row.text&&row.text.category!==row.vision[0].category)
       alerts.push('Подсказки по фото и тексту различаются.');
     if(row.district==='Другой район') alerts.push('Точка находится вне области локальной карты.');
-    return {text:row.text,vision:row.vision,visionState:row.visionState,matches:matches.slice(0,12),alerts,review:reviewEngine.check(row,state.reports,matches)};
+     const review=reviewEngine.check(row,state.reports,matches);
+     return {text:row.text,vision:row.vision,visionState:row.visionState,matches:matches.slice(0,12),alerts,review,
+       evidence:{source:'локальные данные прототипа',verified:false,warning:'Автоматические подсказки не подтверждают достоверность. Решение принимает модератор.'}};
   }
   function metrics(state) {
     const published=state.reports.filter(row=>isPublic(row.status));

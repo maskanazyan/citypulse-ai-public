@@ -3,6 +3,7 @@
   const sources=window.CityPulseSources;
   let catalog=[],city=null,gps=null,pendingGps=null,cityMatches=[],citySearch=0;
   let overview,labels,issues,answerPins,archive=[],notes=[],archiveReady=false,useOnline=false,tileWarned=false;
+  let notesTimer=0,notesRequest=0;
   let listening=false,activeTurn=0,last=[],lastReply='';
   let greetingTimeout=0, voiceTurn=false, browserMic=null;
   const cityKey='citypulse.city.v3';
@@ -67,7 +68,7 @@
     issues=L.layerGroup().addTo(state.map);
     answerPins=L.layerGroup().addTo(state.map);
     state.map.createPane('overview').style.zIndex='180';
-    state.map.on('moveend',drawLayers);
+   state.map.on('moveend',()=>{drawLayers();scheduleNotes();});
     layers();
     recenter();
     const results=await Promise.allSettled([
@@ -83,7 +84,26 @@
     }
     if(results[1].status==='fulfilled') {archive=results[1].value;archiveReady=true;}
     if(results.some(result=>result.status==='rejected')) notice('Часть встроенных данных не загрузилась.',true);
-    layers();
+     layers();
+     scheduleNotes();
+  }
+  function scheduleNotes() {
+    if(notesTimer||!navigator.onLine) return;
+    notesTimer=setTimeout(()=>{notesTimer=0;refreshNotes();},650);
+  }
+  async function refreshNotes() {
+    if(!navigator.onLine||!state.map) return;
+    const request=++notesRequest;
+    try {
+      const found=await sources.fetchNotes(currentPlace());
+      if(request!==notesRequest) return;
+      const byId=new Map(notes.map(row=>[row.key,row]));
+      for(const row of found) byId.set(row.key,row);
+      notes=Array.from(byId.values()).slice(-800);
+      drawLayers();
+    } catch {
+      if(request===notesRequest) notice('Онлайн-заметки временно недоступны. Показаны встроенные и ранее загруженные данные.',true);
+    }
   }
   function drawLayers() {
     if(!issues) return;
@@ -227,8 +247,10 @@
     window.speechSynthesis.cancel();
     const utterance=new SpeechSynthesisUtterance(text);
     utterance.lang='ru-RU';
-    utterance.rate=.94;
-    utterance.onend=()=>window.dispatchEvent(new CustomEvent('citypulse-tts',{detail:{id,done:true}}));
+     utterance.rate=.88;
+     utterance.pitch=1.04;
+     utterance.volume=1;
+     utterance.onend=()=>window.dispatchEvent(new CustomEvent('citypulse-tts',{detail:{id,done:true}}));
     utterance.onerror=()=>window.dispatchEvent(new CustomEvent('citypulse-tts',{detail:{id,error:'Озвучивание недоступно.'}}));
     window.speechSynthesis.speak(utterance);
   }

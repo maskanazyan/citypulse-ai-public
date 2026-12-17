@@ -1,4 +1,4 @@
-/* Evidence shown to a human reviewer. Scores prioritize review, not truth. */
+/* Подсказки для модератора. Балл не доказывает и не опровергает жалобу. */
 (() => {
   const {distance}=window.CityPulseDomain;
   const normalize=text=>String(text??'').normalize('NFKC').toLowerCase().replaceAll('ё','е')
@@ -27,9 +27,18 @@
     if((row.description.match(/https?:\/\/|www\./gi)??[]).length>=2)
       add('links',24,'В тексте несколько внешних ссылок. Проверьте, относятся ли они к проблеме.');
     if(!row.photo) add('no_photo',10,'Фото отсутствует. Для проверки используйте описание и место.');
+    const descriptionWords=normalize(row.description).split(/\s+/).filter(Boolean);
+    if(descriptionWords.length<6) add('short_description',18,'Описание слишком короткое. Запросите подробности у жителя.');
+    if(!Number.isFinite(row.lat)||!Number.isFinite(row.lon)||Math.abs(row.lat)>90||Math.abs(row.lon)>180)
+      add('invalid_location',60,'Координаты требуют обязательной проверки.');
+    if(row.address&&/^(?:тест|test|нет адреса|не знаю)$/iu.test(row.address.trim()))
+      add('weak_address',12,'Адрес не помогает проверить место проблемы.');
+    const confirmations=Number(row.votes?.length??0);
+    if(confirmations>=2) add('independent_confirmations',-Math.min(18,confirmations*4),'Есть подтверждения жителей. Проверьте, что они относятся к этой точке.');
     if(row.votes.length) add('confirmations',0,'Подтверждения на этом устройстве: '+row.votes.length+'.');
-    const score=Math.min(100,signals.reduce((sum,signal)=>sum+signal.weight,0));
-    return {score,level:score>=45?'priority':score>=20?'review':'regular',signals};
+    const score=Math.max(0,Math.min(100,signals.reduce((sum,signal)=>sum+signal.weight,0)));
+    const evidence=score>=60?'нужна расширенная проверка':score>=25?'нужна проверка':'явных автоматических признаков риска нет';
+    return {score,level:score>=45?'priority':score>=20?'review':'regular',evidence,signals,decision:'Только модератор принимает решение.'};
   }
   function guard(input,user,reports,now) {
     const recent=reports.filter(row=>row.id>7&&row.created>=bucketedDate(now));
