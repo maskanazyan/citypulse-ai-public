@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.citypulse.ai'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.citypulse.ai.v25'
+        minSdk 26
+        targetSdk 35
+        versionCode 20502
+        versionName '2.5.2'
+    }
+}

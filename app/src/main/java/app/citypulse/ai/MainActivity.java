@@ -158,7 +158,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, new OnBackInvokedCallback() { // from class: app.citypulse.ai.MainActivity$$ExternalSyntheticLambda1
                 @Override // android.window.OnBackInvokedCallback
                 public final void onBackInvoked() {
-                    this.f$0.goBack();
+                    MainActivity.this.goBack();
                 }
             });
         }
@@ -181,7 +181,7 @@ public final class MainActivity extends Activity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: app.citypulse.ai.MainActivity$DataControls$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m2x9e040014();
+                    DataControls.this.m2x9e040014();
                 }
             });
         }
@@ -195,7 +195,7 @@ public final class MainActivity extends Activity {
             new AlertDialog.Builder(MainActivity.this).setTitle("Удалить данные CityPulse?").setMessage("На этом устройстве будут удалены все локальные профили, обращения, фотографии и настройки.").setNegativeButton("Отмена", (DialogInterface.OnClickListener) null).setPositiveButton("Удалить", new DialogInterface.OnClickListener() { // from class: app.citypulse.ai.MainActivity$DataControls$$ExternalSyntheticLambda1
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m1xdb1796b5(dialogInterface, i);
+                    DataControls.this.m1xdb1796b5(dialogInterface, i);
                 }
             }).show();
         }
@@ -319,7 +319,7 @@ public final class MainActivity extends Activity {
         this.web.evaluateJavascript("(function(){const d=document.querySelector('dialog[open]');if(d){if(!d.querySelector('button:disabled'))d.close();return true;}return Boolean(window.CityPulseTrip?.dismissAssistant());})()", new ValueCallback() { // from class: app.citypulse.ai.MainActivity$$ExternalSyntheticLambda2
             @Override // android.webkit.ValueCallback
             public final void onReceiveValue(Object obj) {
-                this.f$0.m0lambda$goBack$1$appcitypulseaiMainActivity((String) obj);
+                MainActivity.this.m0lambda$goBack$1$appcitypulseaiMainActivity((String) obj);
             }
         });
     }
