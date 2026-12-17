@@ -516,7 +516,7 @@ function renderLab(data) {
     data.duplicates.map(row=>'<tr><td>'+esc(row.description)+'</td><td>'+row.metres+' м</td><td>'+
       (row.expected?'Да':'Нет')+'</td><td>'+esc(row.rule??'—')+'</td></tr>').join('')+'</tbody></table></div></article>'+
     '<article class="card inner stack"><h2>Классификация фото</h2><p class="muted">'+
-    (state.config.vision?'CLIP установлен. Подсказка появится после отправки фото в очередь модерации.':'Модель CLIP обрабатывает фотографии на устройстве.')+
+     (state.config.vision?'Анализ фотографий доступен через утвержденный серверный сервис.':'Анализ фотографий отключен до подключения защищенного серверного сервиса.')+
     ' Для оценки точности нужен размеченный корпус реальных фото.</p></article></div>';
 }
 

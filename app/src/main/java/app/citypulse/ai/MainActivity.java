@@ -72,8 +72,8 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setGeolocationEnabled(true);
         settings.setAllowFileAccess(false);
-        // Assets are served from the trusted app origin. Do not allow HTTP content
-        // to be loaded into the WebView or expose content providers to web code.
+        // Ресурсы загружаются из доверенного источника приложения. Не разрешаем
+        // HTTP-содержимое и доступ веб-кода к поставщикам содержимого Android.
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         this.web.setWebViewClient(new WebViewClient() { // from class: app.citypulse.ai.MainActivity.1

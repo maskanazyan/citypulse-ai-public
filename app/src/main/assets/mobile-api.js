@@ -2,7 +2,7 @@
 (() => {
   const {categories,statuses,priorities,serviceFlow,roles,classify,compare,evaluate}=window.CityPulseDomain;
   const reviewEngine=window.CityPulseReview;
-  // Demo identities must never be available in a production build.
+  // Демонстрационные учетные записи недоступны в production-сборке.
   const PRODUCTION_MODE = true;
   const demoUsers = PRODUCTION_MODE ? [] : [
     {id:1,login:'demo.resident',name:'Анна Орлова',role:'resident'},
@@ -314,7 +314,7 @@
   }
   async function route(state,url,input) {
     const user=currentUser(state),path=url.pathname,write=input!==undefined;
-    if(path==='/bootstrap') return {user:safeUser(user),categories,statuses,priorities,serviceFlow,roles,localRoles:true,vision:true,
+    if(path==='/bootstrap') return {user:safeUser(user),categories,statuses,priorities,serviceFlow,roles,localRoles:false,vision:false,
       tiles:'https://tile.openstreetmap.org/{z}/{x}/{y}.png'};
     if(path==='/evaluate') return evaluate();
     if(path==='/metrics') {role(user,'moderator','service');return metrics(state);}

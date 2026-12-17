@@ -1,27 +1,31 @@
 # CityPulse AI
 
-CityPulse AI is a city infrastructure reporting prototype for Android. The repository now contains the recovered WebView assets, Android bridge sources and a security-first backend foundation.
+CityPulse AI — прототип приложения для сообщений о проблемах городской инфраструктуры на Android.
 
-## Current status
+## Текущий статус
 
-This is **not yet a production municipal system**. The original public repository contained only a README and APK release, so the application assets were recovered from the APK. The local/offline client remains a prototype and must not be used as the authoritative store for official reports.
+Это пока **не готовая муниципальная система**. Исходный публичный репозиторий содержал только README и APK-релиз, поэтому файлы WebView и Android-моста были восстановлены из APK. Локальный клиент остаётся прототипом и не должен использоваться как официальное хранилище обращений.
 
-The first security fixes in this revision are:
+В этой версии:
 
-- production builds no longer expose demo resident/moderator/service identities;
-- the moderation screen refreshes the report after taking it for review;
-- Android WebView blocks mixed content and content-provider access;
-- backend foundation adds server-side roles, validation, optimistic locking, complaint queue, audit events and rate limiting.
+- демонстрационные учетные записи жителя, модератора и службы отключены;
+- после передачи обращения модератору список обновляется перед дальнейшей обработкой;
+- Android WebView блокирует смешанное содержимое и лишний доступ к поставщикам данных;
+- признаки локальных административных ролей и локального анализа фотографий отключены;
+- старый небезопасный модуль AI удалён из публичной версии.
 
-## Repository layout
+## Состав репозитория
 
-- `app/src/main/assets/` - recovered WebView application assets;
-- `app/src/main/java/` - recovered Android WebView bridge sources;
-- `backend/` - PostgreSQL schema and Node.js API foundation;
-- `CITYPULSE_MUNICIPAL_AUDIT_RU.md` - detailed Russian audit and municipal migration plan (kept in the release workspace; add it to this repo before publication if the report should be public).
+- `app/src/main/assets/` — файлы интерфейса WebView;
+- `app/src/main/java/` — Android-мост WebView;
+- `.gitignore` — защита от случайной загрузки секретов и локальных файлов.
 
-## Important security boundary
+Закрытая серверная часть находится отдельно в приватном репозитории:
 
-The client must not be trusted with roles, official timestamps, statuses, workflow history or administrative decisions. Production deployment requires an organisation-managed OIDC identity provider, a private database, private media storage, backups, monitoring, data-retention rules and an independent security review.
+`https://github.com/maskanazyan/citypulse-ai-private`
 
-See `backend/README.md` before running the API. The backend intentionally has no demo login endpoint.
+## Граница безопасности
+
+Клиенту нельзя доверять роли, официальные даты, статусы, историю обработки или решения администрации. Для реального внедрения нужны корпоративная авторизация, закрытая база данных, защищённое хранилище фотографий, резервные копии, мониторинг, правила хранения данных и независимый аудит безопасности.
+
+Публичная версия не содержит API-ключей, паролей, APK с обнаруженным ключом или персональных данных жителей.
